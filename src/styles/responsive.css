@@ -1,0 +1,31 @@
+@media (max-width: 720px) {
+  .tc-btn { min-width: 52px; min-height: 52px; font-size: 12px; letter-spacing: 0; flex: 0 0 auto; }
+  .tc-drift { min-width: 84px; min-height: 72px; font-size: 14px; }
+  .touch-controls { gap: 8px; }
+  .screen { align-items: flex-start; justify-content: center; }
+  .panel { width: 100%; padding: 14px; }
+  .logo { font-size: clamp(36px, 12vw, 56px); }
+  .tagline { letter-spacing: 0.08em; }
+  .hud-readout, .hud-shields { font-size: 13px; }
+}
+
+@media (max-height: 520px) {
+  .logo { font-size: 32px; }
+  .tagline, .stats-line { display: none; }
+  .panel { padding: 10px 12px; gap: 6px; }
+  .countdown-num { font-size: 64px; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .menu-screen { align-items: flex-start; }
+  .tc-drift { min-width: 84px; min-height: 72px; }
+  .tc-btn { min-width: 56px; min-height: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-neon, .w-drift, .countdown-num { text-shadow: none; }
+}
+
+html.motion-reduced .w-neon,
+html.motion-reduced .w-drift,
+html.motion-reduced .countdown-num { text-shadow: none; }
