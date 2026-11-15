@@ -1,0 +1,12 @@
+{
+  "appId": "com.freearcadehub.neondrift",
+  "appName": "NEON DRIFT",
+  "webDir": "dist-android",
+  "backgroundColor": "#070814",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 0 }
+  }
+}

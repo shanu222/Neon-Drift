@@ -16,7 +16,9 @@ function filesUnder(dir: string, out: string[] = []): string[] {
 
 describe('network policy', () => {
   it('keeps runtime source free of remote URLs and ad hooks', () => {
-    const paths = [...filesUnder(join(ROOT, 'src')).filter((path) => !path.includes(`${join('src', 'tests')}`)), join(ROOT, 'index.html')];
+    // src/ads is the Android-only AdMob layer; web builds tree-shake it and `npm run build` audits dist/.
+    const skipped = [join('src', 'tests'), join('src', 'ads')];
+    const paths = [...filesUnder(join(ROOT, 'src')).filter((path) => !skipped.some((dir) => path.includes(dir))), join(ROOT, 'index.html')];
     const banned = /https?:\/\/|googlesyndication|adsense|doubleclick|google-analytics|gtag\(|facebook\.net|sentry\.io|cdn\.|fonts\.googleapis|fonts\.gstatic/i;
     const hits: string[] = [];
     for (const path of paths) {

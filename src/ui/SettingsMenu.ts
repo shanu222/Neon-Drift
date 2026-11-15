@@ -6,6 +6,9 @@ export interface SettingsActions {
   onBack(): void;
   onReset(): void;
   onFullscreen(): void;
+  /** Present only in the Android app, where the privacy policy and ad choices are offered. */
+  onPrivacyPolicy?(): void;
+  onAdChoices?(): void;
 }
 
 export interface SettingsMenu {
@@ -87,6 +90,17 @@ export function createSettingsMenu(initial: Settings, actions: SettingsActions):
   });
   const full = button('btn-fullscreen', 'Fullscreen', 'btn');
   full.addEventListener('click', actions.onFullscreen);
+  const extras: HTMLElement[] = [];
+  if (actions.onPrivacyPolicy) {
+    const policy = button('btn-privacy-policy', 'Privacy policy', 'btn');
+    policy.addEventListener('click', () => actions.onPrivacyPolicy?.());
+    extras.push(policy);
+  }
+  if (actions.onAdChoices) {
+    const choices = button('btn-ad-choices', 'Ad privacy choices', 'btn');
+    choices.addEventListener('click', () => actions.onAdChoices?.());
+    extras.push(choices);
+  }
   const back = button('btn-settings-back', 'Back', 'btn btn-primary');
   back.addEventListener('click', () => {
     armed = false;
@@ -94,7 +108,7 @@ export function createSettingsMenu(initial: Settings, actions: SettingsActions):
     actions.onBack();
   });
 
-  panel.append(mute, master, music, musicVol, sfx, motion, effects, rain, quality, touch, swipe, haptics, blur, full, reset, back);
+  panel.append(mute, master, music, musicVol, sfx, motion, effects, rain, quality, touch, swipe, haptics, blur, full, reset, ...extras, back);
   root.append(panel);
 
   return {

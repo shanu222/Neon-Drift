@@ -5,6 +5,7 @@ import { GameLoop } from '../game/GameLoop';
 import { NEUTRAL_INPUT, type VehicleInput } from '../game/Physics';
 import { isUnlockedBy, vehicleById, type RunSummary, type VehicleId } from '../game/Progression';
 import { randomSeed } from '../game/Random';
+import { createAds, PRIVACY_POLICY_URL, type AdsController } from '../ads/Ads';
 import { AudioManager } from '../audio/AudioManager';
 import { InputManager } from '../input/InputManager';
 import { KeyboardControls } from '../input/KeyboardControls';
@@ -40,6 +41,7 @@ export class GameApp {
   private readonly touch: TouchControls;
   private readonly save: SaveManager;
   private readonly audio: AudioManager;
+  private readonly ads: AdsController = createAds();
   private readonly renderer: Renderer;
   private readonly loop: GameLoop;
   private readonly menu;
@@ -109,9 +111,9 @@ export class GameApp {
       onMenu: () => this.quitToMenu(),
     });
     this.results = createResults({
-      onRestart: () => this.restart(),
+      onRestart: () => void this.afterInterstitial(() => this.restart()),
       onGarage: () => this.openGarage(),
-      onMenu: () => this.quitToMenu(),
+      onMenu: () => void this.afterInterstitial(() => this.quitToMenu()),
     });
     this.settings = createSettingsMenu(this.save.data.settings, {
       onChange: (partial) => {
@@ -129,6 +131,12 @@ export class GameApp {
         this.toast('Records reset on this device.');
       },
       onFullscreen: () => this.toggleFullscreen(),
+      ...(import.meta.env.VITE_ANDROID === 'true'
+        ? {
+            onPrivacyPolicy: () => void import('@capacitor/browser').then(({ Browser }) => Browser.open({ url: PRIVACY_POLICY_URL })),
+            onAdChoices: () => void this.ads.showPrivacyOptions(),
+          }
+        : {}),
     });
     this.garage = createGarage(this.save.data, {
       onSelect: (id) => this.selectVehicle(id),
@@ -201,7 +209,13 @@ export class GameApp {
       render: (alpha, frameDelta) => this.draw(alpha, frameDelta),
     });
     this.installHooks();
+    this.ads.onBannerHeight((px) => this.root.style.setProperty('--ad-banner-h', `${px}px`));
+    this.ads.onFullscreenAd((active) => {
+      this.audio.setHidden(active);
+      if (!active) this.loop.resetClock();
+    });
     this.state.go('menu');
+    void this.ads.init();
   }
 
   start(): void {
@@ -353,6 +367,11 @@ export class GameApp {
     }
   }
 
+  private async afterInterstitial(next: () => void): Promise<void> {
+    await this.ads.showInterstitialIfDue();
+    next();
+  }
+
   private restart(immediate = false): void {
     this.beginRun(this.session?.mode ?? this.mode, immediate);
   }
@@ -393,6 +412,7 @@ export class GameApp {
     this.input.clear();
     this.touch.reset();
     if (summary.reason === 'crash') this.audio.play('gameOver');
+    this.ads.onRunFinished();
     this.state.go('results');
     announce(this.live, `Run over. Score ${summary.score}.`);
   }
@@ -583,6 +603,7 @@ export class GameApp {
     this.results.root.hidden = s !== 'results';
     this.hud.root.hidden = s !== 'playing' && s !== 'countdown' && s !== 'paused';
     this.hud.countdown.hidden = s !== 'countdown';
+    this.ads.setBannerVisible(s === 'menu' || s === 'garage' || s === 'settings' || s === 'howto' || s === 'results');
     this.audio.setPaused(s !== 'playing');
     if (s === 'playing') this.audio.startEngine();
     else this.audio.stopEngine();
