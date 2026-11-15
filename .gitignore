@@ -5,3 +5,10 @@ test-results/
 playwright-report/
 screenshots/
 *.log
+dist-android/
+.env.local
+# Signing material: never commit
+*.jks
+*.keystore
+keystore.properties
+release/

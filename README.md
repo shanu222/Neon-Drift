@@ -2,7 +2,7 @@
 
 Own the night. Master the drift.
 
-NEON DRIFT is a standalone cyberpunk drifting game for the browser. You drive a four-lane neon highway, slide the car through traffic, collect energy orbs, and chase a personal best. It is built for FreeArcadeHub: no accounts, no ads, and no network requests while you play.
+NEON DRIFT is a standalone cyberpunk drifting game for the browser. You drive a four-lane neon highway, slide the car through traffic, collect energy orbs, and chase a personal best. It is built for FreeArcadeHub: no accounts, and the web build has no ads and makes no network requests while you play. The Android app (below) adds Google AdMob ads.
 
 ## Features
 
@@ -236,9 +236,31 @@ The game does not read or write the parent page, does not navigate the host, and
 
 Chrome may block a public page from embedding a loopback preview (`ERR_BLOCKED_BY_LOCAL_NETWORK_ACCESS_CHECKS`). That is a browser rule about local addresses, not a restriction in the game. Two public origins embed normally.
 
-## No ads and no tracking
+## Web build: no ads and no tracking
 
-The game does not load ad scripts, analytics, remote fonts, remote images, or remote audio. It does not open sockets, register a service worker, or send telemetry. `npm run build` scans `dist/` for those patterns.
+The web build does not load ad scripts, analytics, remote fonts, remote images, or remote audio. It does not open sockets, register a service worker, or send telemetry. `npm run build` scans `dist/` for those patterns, and the ads code is tree-shaken out of it.
+
+## Android app (Capacitor + AdMob)
+
+The same game ships as an Android app (`com.freearcadehub.neondrift`) using Capacitor. Ads are Google AdMob and exist only in the Android build (`VITE_ANDROID=true`):
+
+- **Banner** (adaptive, bottom) on menu, garage, settings, how-to and results screens. It is removed during play.
+- **Interstitial** after the results screen, at most every 3rd finished run and never within 2 minutes of the previous one. Failures never block the game.
+- **Consent**: Google's UMP consent form runs on first launch where required; *Settings → Ad privacy choices* reopens it. A *Privacy policy* button opens the hosted policy.
+- IDs live in `src/ads/Ads.ts` and the manifest meta-data. Debug/test builds (`build:android-test`) use Google's sample ad units so you never click your own live ads.
+
+Requirements: JDK 17+, Android SDK (platform 36), Node 20+.
+
+```bash
+npm run android:apk      # signed release APK  -> android/app/build/outputs/apk/release/
+npm run android:aab      # signed release AAB (upload to Play) -> android/app/build/outputs/bundle/release/
+npm run android:debug    # debug APK with Google TEST ads
+npm run store-assets     # regenerate icons, feature graphic
+```
+
+Signing: create `android/keystore.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) next to your `.jks`. Both are git-ignored. **Back the keystore up and never lose it**; Play App Signing still needs your upload key. Bump `versionCode` in `android/app/build.gradle` for every Play upload.
+
+Play listing text, graphics and console answers are in `store/listing/`. The privacy policy is `docs/privacy-policy.html` (served by GitHub Pages at `https://shanu222.github.io/Neon-Drift/privacy-policy.html`).
 
 ## Known limits
 
