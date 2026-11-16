@@ -6,8 +6,8 @@ export interface SettingsActions {
   onBack(): void;
   onReset(): void;
   onFullscreen(): void;
-  /** Present only in the Android app, where the privacy policy and ad choices are offered. */
-  onPrivacyPolicy?(): void;
+  onPrivacyPolicy(): void;
+  /** Present only in the Android app, where ads are shown. */
   onAdChoices?(): void;
 }
 
@@ -91,11 +91,9 @@ export function createSettingsMenu(initial: Settings, actions: SettingsActions):
   const full = button('btn-fullscreen', 'Fullscreen', 'btn');
   full.addEventListener('click', actions.onFullscreen);
   const extras: HTMLElement[] = [];
-  if (actions.onPrivacyPolicy) {
-    const policy = button('btn-privacy-policy', 'Privacy policy', 'btn');
-    policy.addEventListener('click', () => actions.onPrivacyPolicy?.());
-    extras.push(policy);
-  }
+  const policy = button('btn-privacy-policy', 'Privacy policy', 'btn');
+  policy.addEventListener('click', () => actions.onPrivacyPolicy());
+  extras.push(policy);
   if (actions.onAdChoices) {
     const choices = button('btn-ad-choices', 'Ad privacy choices', 'btn');
     choices.addEventListener('click', () => actions.onAdChoices?.());

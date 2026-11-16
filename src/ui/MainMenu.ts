@@ -1,4 +1,5 @@
 import type { PlayerStats } from '../game/Progression';
+import { isTouchDevice } from './device';
 import { button, el } from './dom';
 import { formatDistance, formatScore } from './format';
 
@@ -48,26 +49,47 @@ export function createMainMenu(actions: MainMenuActions): MainMenu {
   sound.addEventListener('click', actions.onSound);
   row.append(garage, how, settings, sound);
 
-  panel.append(brand, title, tag, play, time, row, stats);
+  const legal = el('p', 'menu-legal');
+  const privacy = el('a', 'menu-link', 'Privacy policy');
+  privacy.id = 'link-privacy';
+  privacy.href = './privacy-policy.html';
+  legal.append(privacy);
+  panel.append(brand, title, tag, play, time, row, stats, legal);
   root.append(panel);
 
   const howTo = el('section', 'screen');
   howTo.id = 'screen-howto';
   howTo.hidden = true;
   const howPanel = el('div', 'panel');
+  const touch = isTouchDevice();
   howPanel.append(
     el('h2', 'panel-title', 'How to Play'),
-    el('p', 'prose', 'Hold a lane, then steer hard and hold DRIFT to slide. Counter-steer to straighten out. Collect amber orbs and thread traffic for near misses.'),
+    el(
+      'p',
+      'prose',
+      'Stay in your lane, steer into a corner and hold DRIFT to slide. Counter-steer to straighten out. Collect amber orbs and thread traffic for near misses.',
+    ),
     el('ul', 'help-list'),
   );
   const list = howPanel.querySelector('ul') as HTMLUListElement;
+  const lines = touch
+    ? [
+        'Steer: tap the ◀ ▶ buttons, or swipe left and right anywhere on the road.',
+        'Hold DRIFT while turning to slide. Release to grip again.',
+        'BOOST speeds you up, BRAKE slows you down. Tap Pause to stop at any time.',
+        'Drifting close to traffic builds combos. Longer clean slides score more.',
+      ]
+    : [
+        'A / Left and D / Right — steer. W / Up boosts, S / Down brakes.',
+        'Space or Shift — drift (hold it while turning).',
+        'Escape or P — pause. Enter — confirm. M — mute. F — fullscreen.',
+        'Drifting close to traffic builds combos. Longer clean slides score more.',
+      ];
   for (const line of [
-    'A / Left and D / Right — steer. W / Up boosts, S / Down brakes.',
-    'Space or Shift — drift. On touch screens, use the DRIFT button.',
-    'Escape or P — pause. Enter — confirm. M — mute. F — fullscreen.',
-    'Three shields. A real hit costs one. Empty shields ends the run.',
+    ...lines,
+    'You have three shields. A real hit costs one, and an empty shield bar ends the run.',
     'The first stretch of each run is free of traffic so you can learn the car.',
-    'CYAN PHANTOM is unlocked. MAGENTA VIPER and VIOLET SPECTER are cosmetic rewards.',
+    'Unlock the MAGENTA VIPER and VIOLET SPECTER in the Garage by driving and collecting orbs.',
   ]) {
     list.append(el('li', undefined, line));
   }

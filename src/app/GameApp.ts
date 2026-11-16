@@ -5,7 +5,7 @@ import { GameLoop } from '../game/GameLoop';
 import { NEUTRAL_INPUT, type VehicleInput } from '../game/Physics';
 import { isUnlockedBy, vehicleById, type RunSummary, type VehicleId } from '../game/Progression';
 import { randomSeed } from '../game/Random';
-import { createAds, PRIVACY_POLICY_URL, type AdsController } from '../ads/Ads';
+import { createAds, type AdsController } from '../ads/Ads';
 import { AudioManager } from '../audio/AudioManager';
 import { InputManager } from '../input/InputManager';
 import { KeyboardControls } from '../input/KeyboardControls';
@@ -131,12 +131,8 @@ export class GameApp {
         this.toast('Records reset on this device.');
       },
       onFullscreen: () => this.toggleFullscreen(),
-      ...(import.meta.env.VITE_ANDROID === 'true'
-        ? {
-            onPrivacyPolicy: () => void import('@capacitor/browser').then(({ Browser }) => Browser.open({ url: PRIVACY_POLICY_URL })),
-            onAdChoices: () => void this.ads.showPrivacyOptions(),
-          }
-        : {}),
+      onPrivacyPolicy: () => window.location.assign('./privacy-policy.html'),
+      ...(import.meta.env.VITE_ANDROID === 'true' ? { onAdChoices: () => void this.ads.showPrivacyOptions() } : {}),
     });
     this.garage = createGarage(this.save.data, {
       onSelect: (id) => this.selectVehicle(id),

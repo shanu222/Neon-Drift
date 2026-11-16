@@ -1,5 +1,6 @@
 import type { GameSession } from '../game/GameEngine';
 import { el } from './dom';
+import { isTouchDevice } from './device';
 import { formatDistance, formatMultiplier, formatScore, formatSpeed } from './format';
 
 export interface Hud {
@@ -56,7 +57,9 @@ export function createHud(onPause: () => void): Hud {
   const tip = el('p', 'hud-tip');
   tip.id = 'tip';
   tip.hidden = true;
-  tip.textContent = 'Steer with A and D, or the arrows. Hold SPACE to drift. Striped blocks on the shoulder are barriers.';
+  tip.textContent = isTouchDevice()
+    ? 'Steer with ◀ ▶ or swipe. Hold DRIFT in corners. Striped blocks on the shoulder are barriers.'
+    : 'Steer with A and D, or the arrows. Hold SPACE to drift. Striped blocks on the shoulder are barriers.';
 
   root.append(top, mid, bottom, tip);
 

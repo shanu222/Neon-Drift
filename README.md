@@ -213,7 +213,7 @@ The project is a static Vite app. No environment variables.
 | Build | `npm run build` |
 | Output | `dist` |
 
-No `vercel.json` is required. Do not add a server, a database, or an ad injection.
+`vercel.json` sets the build command, security headers and long-lived caching for hashed assets. Do not add a server, a database, or an ad injection to the web build.
 
 ## Other static hosts
 
@@ -260,7 +260,7 @@ npm run store-assets     # regenerate icons, feature graphic
 
 Signing: create `android/keystore.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) next to your `.jks`. Both are git-ignored. **Back the keystore up and never lose it**; Play App Signing still needs your upload key. Bump `versionCode` in `android/app/build.gradle` for every Play upload.
 
-Play listing text, graphics and console answers are in `store/listing/`. The privacy policy is `docs/privacy-policy.html` (served by GitHub Pages at `https://shanu222.github.io/Neon-Drift/privacy-policy.html`).
+Play listing text, graphics and console answers are in `store/listing/`. The privacy policy is `public/privacy-policy.html`. It ships inside both builds, so the Vercel site serves it at `/privacy-policy.html` (and `/privacy`), and the app opens it offline from Settings. Use `https://<your-vercel-domain>/privacy-policy.html` as the Play Console privacy policy URL.
 
 ## Known limits
 

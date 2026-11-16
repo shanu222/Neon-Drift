@@ -194,5 +194,3 @@ class AdMobAds implements AdsController {
 export function createAds(): AdsController {
   return import.meta.env.VITE_ANDROID === 'true' ? new AdMobAds() : new NoAds();
 }
-
-export const PRIVACY_POLICY_URL = 'https://shanu222.github.io/Neon-Drift/privacy-policy.html';

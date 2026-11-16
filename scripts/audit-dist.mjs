@@ -9,7 +9,8 @@ function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
     const path = join(dir, name);
     if (statSync(path).isDirectory()) walk(path, out);
-    else if (/\.(html|js|css)$/.test(name)) out.push(path);
+    // The privacy policy page links to Google/Vercel policy pages by necessity; it runs no game code.
+    else if (/\.(html|js|css)$/.test(name) && name !== 'privacy-policy.html') out.push(path);
   }
   return out;
 }

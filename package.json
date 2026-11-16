@@ -2,7 +2,7 @@
   "name": "neon-drift",
   "version": "1.0.0",
   "private": true,
-  "description": "NEON DRIFT \u2014 a cyberpunk drifting arcade game for FreeArcadeHub. Standalone web game; the Android app adds Google AdMob ads.",
+  "description": "NEON DRIFT — a cyberpunk drifting arcade game for FreeArcadeHub. Standalone web game; the Android app adds Google AdMob ads.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -34,7 +34,6 @@
   },
   "dependencies": {
     "@capacitor-community/admob": "^8.3.0",
-    "@capacitor/browser": "^8.0.0",
     "@capacitor/core": "^8.6.2"
   }
 }

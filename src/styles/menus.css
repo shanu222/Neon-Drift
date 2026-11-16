@@ -127,3 +127,7 @@
 .car-status { margin: 0; color: var(--amber); font-size: 13px; }
 
 .menu-screen { align-items: center; }
+
+.menu-legal { margin: 10px 0 0; font-size: 13px; }
+.menu-link { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.menu-link:hover, .menu-link:focus-visible { color: var(--cyan); }
