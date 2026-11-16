@@ -260,7 +260,7 @@ npm run store-assets     # regenerate icons, feature graphic
 
 Signing: create `android/keystore.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) next to your `.jks`. Both are git-ignored. **Back the keystore up and never lose it**; Play App Signing still needs your upload key. Bump `versionCode` in `android/app/build.gradle` for every Play upload.
 
-Play listing text, graphics and console answers are in `store/listing/`. The privacy policy is `public/privacy-policy.html`. It ships inside both builds, so the Vercel site serves it at `/privacy-policy.html` (and `/privacy`), and the app opens it offline from Settings. Use `https://<your-vercel-domain>/privacy-policy.html` as the Play Console privacy policy URL.
+Play listing text, graphics and console answers are in `store/listing/`. The privacy policy is `public/privacy-policy.html`. It ships inside both builds, so the Vercel site serves it at `/privacy-policy.html` (and `/privacy`), and the app opens it offline from Settings. Use `https://neon-drift-opal-seven.vercel.app/privacy-policy.html` as the Play Console privacy policy URL.
 
 ## Known limits
 

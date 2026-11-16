@@ -22,7 +22,7 @@ Contains ads (banner and occasional full-screen ads between runs).
 **Category:** Games → Racing  (or Arcade)
 **Tags:** Racing, Arcade, Casual, Offline
 **Contact email:** (your support email — required in Play Console)
-**Privacy policy URL:** https://<your-vercel-domain>/privacy-policy.html  (also reachable at /privacy)
+**Privacy policy URL:** https://neon-drift-opal-seven.vercel.app/privacy-policy.html
 
 ## Graphics (in this folder)
 - icon-512.png — hi-res icon (512×512)
